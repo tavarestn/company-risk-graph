@@ -28,7 +28,7 @@ def main() -> None:
     by = sm["by_source"]
     stats = f"""## O que os dados mostram ({mes})
 
-![dados atualizados](https://img.shields.io/badge/dados%20atualizados-{cgu or "n/d"}-009c3b) Atualização automática todo mês pelo GitHub Actions.
+![dados atualizados](https://img.shields.io/badge/dados%20atualizados-{(cgu or "n/d").replace("-", "--")}-009c3b) Atualização automática todo mês pelo GitHub Actions.
 
 ![Funil](docs/figures/01_funil.png)
 
@@ -36,7 +36,7 @@ def main() -> None:
   e {n(by.get('BCB_PAS', 0))} punidas em processo sancionador do Banco Central. {n(sm['sanctioned_in_receita'])} aparecem no cadastro de sócios.
 - Elas têm **{n(sm['partners_of_sanctioned'])} sócios** ({n(sm['people_partners'])} pessoas e {n(sm['company_partners'])} empresas).
 - **{n(sm['linked_companies'])} empresas sem sanção** compartilham ao menos um sócio ou uma relação de participação com uma
-  sancionada. São {str(sm['share_linked_pct']).replace('.', ',')}% das {str(round(sm['total_companies_in_file'] / 1e6, 1)).replace('.', ',')} milhões de empresas com sócios no cadastro.
+  sancionada. São {str(round(sm['share_linked_pct'], 1)).replace('.', ',')}% das {str(round(sm['total_companies_in_file'] / 1e6, 1)).replace('.', ',')} milhões de empresas com sócios no cadastro.
 - **{n(sm['linked_to_2plus'])}** delas tocam 2 ou mais sancionadas, e **{n(sm['linked_to_5plus'])}** tocam 5 ou mais.
 - **{n(sm['sanctioned_linked_to_other_sanctioned'])} empresas sancionadas** estão ligadas a outra sancionada pelos sócios.
 - **{n(sm['partners_in_3plus_sanctioned'])} pessoas** são sócias de 3 ou mais empresas sancionadas."""

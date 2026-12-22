@@ -14,7 +14,7 @@ Central, todos dados públicos, sem expor nenhuma pessoa física.**
 <!-- stats:start -->
 ## O que os dados mostram (dezembro de 2026)
 
-![dados atualizados](https://img.shields.io/badge/dados%20atualizados-2026-12-22-009c3b) Atualização automática todo mês pelo GitHub Actions.
+![dados atualizados](https://img.shields.io/badge/dados%20atualizados-2026--12--22-009c3b) Atualização automática todo mês pelo GitHub Actions.
 
 ![Funil](docs/figures/01_funil.png)
 
@@ -22,7 +22,7 @@ Central, todos dados públicos, sem expor nenhuma pessoa física.**
   e 2.578 punidas em processo sancionador do Banco Central. 11.847 aparecem no cadastro de sócios.
 - Elas têm **24.773 sócios** (22.573 pessoas e 2.179 empresas).
 - **68.889 empresas sem sanção** compartilham ao menos um sócio ou uma relação de participação com uma
-  sancionada. São 0,398% das 17,3 milhões de empresas com sócios no cadastro.
+  sancionada. São 0,4% das 17,3 milhões de empresas com sócios no cadastro.
 - **11.650** delas tocam 2 ou mais sancionadas, e **1.059** tocam 5 ou mais.
 - **1.532 empresas sancionadas** estão ligadas a outra sancionada pelos sócios.
 - **266 pessoas** são sócias de 3 ou mais empresas sancionadas.
