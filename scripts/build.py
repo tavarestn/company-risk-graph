@@ -29,6 +29,9 @@ def main():
     out = ROOT / "data" / "processed"
     out.mkdir(parents=True, exist_ok=True)
     sm["by_source"] = seeds.drop_duplicates(["base", "source"]).groupby("source").base.nunique().to_dict()
+    manifest = raw / "manifest.json"
+    if manifest.exists():
+        sm["sources"] = json.loads(manifest.read_text())
     (out / "summary.json").write_text(json.dumps(sm, indent=2, ensure_ascii=False))
     per_company.value_counts().sort_index().rename("empresas").rename_axis("sancionadas_alcancadas").to_csv(
         out / "distribuicao_ligacoes.csv")

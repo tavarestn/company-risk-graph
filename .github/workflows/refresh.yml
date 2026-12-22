@@ -1,0 +1,40 @@
+name: monthly refresh
+# Downloads the latest public sources (CGU, Banco Central, Receita Federal), rebuilds the graph and
+# commits the new aggregates, figures and README numbers. Raw data is never committed.
+on:
+  schedule:
+    - cron: "17 7 15 * *"   # 15th of each month: the Receita releases its monthly CNPJ files earlier in the month
+  push:
+    branches: [main]
+    paths: [".github/workflows/refresh.yml", "scripts/fetch.py"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pytest
+      - name: Download the latest public sources
+        run: python scripts/fetch.py --raw "$RUNNER_TEMP/raw"
+      - name: Build the graph
+        run: python scripts/build.py --raw "$RUNNER_TEMP/raw"
+      - name: Update README numbers
+        run: python scripts/update_readme.py
+      - run: pytest -q
+      - name: Commit the refresh
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/processed docs/figures README.md
+          git commit -m "Monthly refresh: $(python -c 'import json;print(json.load(open("data/processed/summary.json"))["sources"]["cnep"])')" || exit 0
+          git pull --rebase -q
+          git push

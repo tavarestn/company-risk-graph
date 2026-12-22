@@ -11,18 +11,22 @@ Central, todos dados públicos, sem expor nenhuma pessoa física.**
 > sanction lists (CEIS, CNEP, leniency agreements) and Central Bank enforcement data to find companies that
 > share a partner or an ownership link with a sanctioned company. People are kept only as salted hashes.*
 
+<!-- stats:start -->
 ## O que os dados mostram (dezembro de 2026)
+
+![dados atualizados](https://img.shields.io/badge/dados%20atualizados-2026-12-22-009c3b) Atualização automática todo mês pelo GitHub Actions.
 
 ![Funil](docs/figures/01_funil.png)
 
-- **13.049 empresas** têm sanção registrada: 9.629 no CEIS, 1.040 no CNEP, 120 com acordo de leniência
-  e 2.578 punidas em processo sancionador do Banco Central. 11.855 aparecem no cadastro de sócios.
-- Elas têm **24.797 sócios** (22.597 pessoas e 2.179 empresas).
-- **69.059 empresas sem sanção** compartilham ao menos um sócio ou uma relação de participação com uma
-  sancionada. São 0,4% das 17,3 milhões de empresas com sócios no cadastro.
-- **11.726** delas tocam 2 ou mais sancionadas, e **1.059** tocam 5 ou mais.
-- **1.537 empresas sancionadas** estão ligadas a outra sancionada pelos sócios.
+- **13.036 empresas** têm sanção registrada: 9.614 no CEIS, 1.040 no CNEP, 120 com acordo de leniência
+  e 2.578 punidas em processo sancionador do Banco Central. 11.847 aparecem no cadastro de sócios.
+- Elas têm **24.773 sócios** (22.573 pessoas e 2.179 empresas).
+- **68.889 empresas sem sanção** compartilham ao menos um sócio ou uma relação de participação com uma
+  sancionada. São 0,398% das 17,3 milhões de empresas com sócios no cadastro.
+- **11.650** delas tocam 2 ou mais sancionadas, e **1.059** tocam 5 ou mais.
+- **1.532 empresas sancionadas** estão ligadas a outra sancionada pelos sócios.
 - **266 pessoas** são sócias de 3 ou mais empresas sancionadas.
+<!-- stats:end -->
 
 ![Distribuição](docs/figures/02_distribuicao.png)
 
@@ -76,7 +80,9 @@ pytest -q
 - O cadastro da Receita traz só os sócios **atuais**, sem histórico.
 - Pessoas com mesmo nome e mesmos dígitos visíveis do CPF são tratadas como a mesma pessoa (raro, mas possível).
 - Sanções do CEIS com data final já passada foram mantidas na contagem de sementes; a coluna `active` permite filtrar.
-- Fotografia de dezembro de 2026: sanções da CGU de 18/12/2026 e quadro de sócios de 12/2026.
+<!-- snapshot:start -->
+- Fotografia de dezembro de 2026: sanções da CGU de 22/12/2026 e quadro de sócios de 12/2026.
+<!-- snapshot:end -->
 
 ## Fontes e licenças
 
